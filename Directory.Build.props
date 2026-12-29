@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <NuGetAudit>false</NuGetAudit>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SptCopy Condition="'$(SptCopy)'==''">false</SptCopy>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="SPTarkov.Server.Core;SPTarkov.Common;0Harmony;SPTarkov.DI;SemanticVersioning">
+      <HintPath>$(SptRuntime)/%(Identity).dll</HintPath>
+      <Private>$(SptCopy)</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="RequireSpt" BeforeTargets="ResolveReferences" Condition="!Exists('$(SptRuntime)/SPTarkov.Server.Core.dll')">
+    <Error Text="Set -p:SptRuntime to your SPT 5.0.x SPT_Runtime directory." />
+  </Target>
+</Project>

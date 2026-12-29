@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Authors>suantoutoutou</Authors>
+    <Description>Player Scav cooldown for SPT 5.0.x</Description>
+  </PropertyGroup>
+</Project>
+
